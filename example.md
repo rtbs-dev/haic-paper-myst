@@ -7,16 +7,29 @@ authors:
   - name: Grace Hopper
     affiliations: ["analytic"]
     orcid: 0000-0000-0000-0002
+  - name: Margaret Hamilton
+    affiliations: ["analytic"]
+    orcid: 0000-0000-0000-0003
+  - name: Katherine Johnson
+    affiliations: ["analytic"]
+    orcid: 0000-0000-0000-0004
 affiliations:
   - id: analytic
     name: Analytical Engine Laboratories
     ror: 0000-0000-0000
 bibliography: haic2027_conference
 exports:
-  - format: tex+pdf
+  - id: submission
+    format: tex+pdf
     template: .
-    output: exports/example-submission.pdf
+    output: example-anonymized.pdf
     submission_mode: submission
+    draft: false
+  - id: final
+    format: tex+pdf
+    template: .
+    output: example.pdf
+    submission_mode: final
     draft: false
 ---
 

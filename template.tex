@@ -9,10 +9,23 @@
 \usepackage[T1]{fontenc}
 [-IMPORTS-]
 
-\usepackage[[-options.submission_mode or 'submission'-]]{paper-template/haic2027_conference}
-\input{paper-template/math_commands.tex}
+\makeatletter
+\def\input@path{{paper-template/}}
+\makeatother
+\usepackage[[-options.submission_mode or 'submission'-]]{haic2027_conference}
+\InputIfFileExists{math_commands.tex}{}{}
+
+% Restore global \lhead outside \maketitle's \begingroup...\endgroup
+\ifhaicfinal
+	\lhead{Published as a conference paper at HAIC 2027}
+\else\ifhaicpreprint
+	\lhead{Preprint. Under review.}
+\else
+	\lhead{Under review as a conference paper at HAIC 2027}
+\fi\fi
 
 \usepackage{microtype}
+
 \usepackage{url}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -28,7 +41,17 @@
 [# if options.submission_mode != 'submission' #]
 \author{
 [#- for author in doc.authors -#]
-[-author.name-][#- if author.affiliations -#] ([#- for aff in author.affiliations -#][-aff.name-][#- if not loop.last -#], [# endif -#][#- endfor -#])[#- endif -#][#- if not loop.last -#] \And [# endif -#]
+[-author.name-]
+[#- if author.url or author.orcid -#]\thanks{[# if author.url #]\url{[-author.url-]}[# endif #][# if author.url and author.orcid #], [# endif #][# if author.orcid #]ORCID: [-author.orcid-][# endif #]}[#- endif -#]
+[#- if author.affiliations -#]
+[#- for aff in author.affiliations -#]
+\\\normalfont{}[-aff.name or aff.value-]
+[#- endfor -#]
+[#- endif -#]
+[#- if author.email -#]
+\\\normalfont{}\texttt{\small [-author.email-]}
+[#- endif -#]
+[#- if not loop.last #] \And [# endif -#]
 [#- endfor -#]
 }
 [# endif #]

@@ -1,0 +1,8 @@
+_build
+example-final_pdf_logs
+example-final_pdf_tex
+.latexmkrc
+example-anonymized_pdf_logs
+example-anonymized_pdf_tex
+example_pdf_logs
+example_pdf_tex
