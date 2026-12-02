@@ -1,0 +1,79 @@
+jtex: v1
+title: haic-paper
+description: MystMD wrapper for HAIC LaTeX template
+version: 1.0.0
+license: TODO
+source: https://github.com/haic-conference/paper-template
+thumbnail: ./thumbnail.png
+authors:
+  - name: Ziang Xiao
+    website: https://haic.cc/#/cfp
+    affiliations:
+      - HAIC
+  - name: Rachael Sexton
+tags:
+  - paper
+parts:
+  - id: abstract
+    required: true
+    description: >
+      A good abstract will begin with a short description of the problem being
+      addressed, briefly describe the new data or analyses, then briefly states
+      the main conclusion(s) and how they are supported and uncertainties.
+  - id: acknowledgments
+    required: false
+    description: |
+      Optional acknowledgments section.
+doc:
+  - id: title
+    required: true
+  - id: authors
+    description: >
+      List of authors. Each item: name, affiliations [list of affiliation ids],
+      orcid. Example:
+        - name: Ada Lovelace
+          affiliations: [universal-scientific]
+          orcid: 0000-0000-0000-0000
+  - id: affiliations
+    description: |
+      Affiliation registry. Each item: id, name, ror. Example:
+        - id: universal-scientific
+          name: Universal Scientific
+  - id: bibliography
+options:
+  - type: choice
+    id: submission_mode
+    required: true
+    description: HAIC paper mode
+    choices:
+      - submission
+      - preprint
+      - final
+  - type: boolean
+    id: draft
+    description: Mark the document as draft
+files:
+  - template.tex
+  - paper-template/haic2027_conference.sty
+  - paper-template/haic2027_conference.bst
+  - paper-template/natbib.sty
+  - paper-template/fancyhdr.sty
+  - paper-template/math_commands.tex
+packages:
+  - amsfonts
+  - amsmath
+  - bm
+  - booktabs
+  - citeref
+  - eso-pic
+  - fancyhdr
+  - graphicx
+  - hyperref
+  - inconsolata
+  - lineno
+  - mathpazo
+  - microtype
+  - natbib
+  - tgpagella
+  - url
+myst: v1

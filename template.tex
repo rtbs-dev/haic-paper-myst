@@ -1,0 +1,63 @@
+% HAIC 2027 MyST LaTeX template
+
+[# if options.draft #]
+\documentclass[draft]{article}
+[# else #]
+\documentclass{article}
+[# endif #]
+
+\usepackage[T1]{fontenc}
+[-IMPORTS-]
+
+\usepackage[[-options.submission_mode or 'submission'-]]{paper-template/haic2027_conference}
+\input{paper-template/math_commands.tex}
+
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{lineno}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{darkblue}{rgb}{0, 0, 0.5}
+\hypersetup{colorlinks=true, citecolor=darkblue, linkcolor=darkblue, urlcolor=darkblue}
+
+\title{[-doc.title-]}
+
+[# if options.submission_mode != 'submission' #]
+\author{
+[#- for author in doc.authors -#]
+[-author.name-][#- if author.affiliations -#] ([#- for aff in author.affiliations -#][-aff.name-][#- if not loop.last -#], [# endif -#][#- endfor -#])[#- endif -#][#- if not loop.last -#] \And [# endif -#]
+[#- endfor -#]
+}
+[# endif #]
+
+\begin{document}
+
+\ifhaicsubmission
+\linenumbers
+\fi
+
+\maketitle
+\thispagestyle{fancy}
+
+[# if parts.abstract #]
+\begin{abstract}
+[-parts.abstract-]
+\end{abstract}
+[# endif #]
+
+[-CONTENT-]
+
+[# if parts.acknowledgments #]
+\section*{Acknowledgments}
+[-parts.acknowledgments-]
+[# endif #]
+
+[# if doc.bibliography #]
+\bibliographystyle{paper-template/haic2027_conference}
+\bibliography{[-doc.bibliography|join(", ") -]}
+[# endif #]
+
+\end{document}

@@ -1,0 +1,3 @@
+[submodule "paper-template"]
+	path = paper-template
+	url = https://github.com/haic-conference/paper-template
