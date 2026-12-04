@@ -4,7 +4,7 @@ MystMD wrapper for HAIC LaTeX template
 
 ![](thumbnail.png)
 
-- Author: Rachael Sexton (NIST) 
+- Author: Rachael Sexton
 - LaTeX Author: Ziang Xiao (HAIC)
 - LaTeX Source Website: https://haic.cc/#/cfp
 - [Submission Guidelines](https://github.com/haic-conference/paper-template)

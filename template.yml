@@ -2,7 +2,7 @@ jtex: v1
 title: haic-paper
 description: MystMD wrapper for HAIC LaTeX template
 version: 1.0.0
-license: TODO
+license: CC-BY-4.0
 source: https://github.com/haic-conference/paper-template
 thumbnail: ./thumbnail.png
 authors:
@@ -76,4 +76,6 @@ packages:
   - natbib
   - tgpagella
   - url
+  - fontenc
+  - xcolor
 myst: v1
