@@ -1,0 +1,31 @@
+name: Build Self-Contained Template Branch
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Flatten submodule files into template
+        run: |
+          cp -r paper-template/* ./assets/paper-template/
+          # Remove submodule git pointers so git treats the copied files as regular files
+          git rm --cached paper-template
+          rm -rf paper-template .gitmodules
+
+      - name: Push to dist branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: dist
+          publish_dir: .
+          force_orphan: true
