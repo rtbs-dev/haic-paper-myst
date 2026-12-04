@@ -1,31 +1,43 @@
-name: Build Self-Contained Template Branch
+name: Build & Attach Release Template Zip
 
 on:
   push:
-    branches: [main]
+    tags:
+      - 'v*' # Triggers whenever you push a version tag like v1.0.0
 
 permissions:
   contents: write
 
 jobs:
-  publish:
+  release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
         with:
           submodules: recursive
 
-      - name: Flatten submodule files into template
-        run: |
-          cp -r paper-template/* ./assets/paper-template/
-          # Remove submodule git pointers so git treats the copied files as regular files
-          git rm --cached paper-template
-          rm -rf paper-template .gitmodules
-
-      - name: Push to dist branch
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: dist
-          publish_dir: .
-          force_orphan: true
+          node-version: '20'
+
+      - name: Validate template with jtex
+        run: |
+          npm install -g jtex
+          jtex check
+
+      - name: Package self-contained template zip
+        run: |
+          # Remove top-level git metadata and submodule .git pointer files
+          # so 'paper-template/' is bundled as a real, populated folder
+          rm -rf .git .github .gitmodules
+          find . -name ".git" -exec rm -rf {} +
+
+          # Create the release zip preserving the exact directory structure
+          zip -r template.zip .
+
+      - name: Attach zip to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: template.zip
